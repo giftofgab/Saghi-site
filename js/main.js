@@ -50,16 +50,24 @@
   var video = stage.querySelector('video');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  var rx = -14, ry = -28;          // resting angles (degrees)
+  var rx = -12, ry = -30;          // resting angles (degrees)
   var vx = 0, vy = 0;              // spin velocity after a throw
   var dragging = false, lx = 0, ly = 0;
-  var swayT = 0, last = 0, scale = 1.25, raf = 0;
+  var swayT = 0, last = 0, scale = 1, raf = 0;
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   function fit() {
-    // shrink the box on narrow screens
-    scale = clamp((stage.clientWidth * 0.92) / 700, 0.4, 1.25);
+    // size the cube to the space under the header text; centre it in the page on desktop
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (window.innerWidth > 860) {
+      var zone = 250;                                   // header text area
+      scale = clamp((h - zone - 30) / 740, 0.5, 1.15);
+      scene.style.top = (zone + (h - zone) / 2) + 'px';
+    } else {
+      scale = clamp((w * 0.92) / 620, 0.4, 1);
+      scene.style.top = '50%';
+    }
     paint();
   }
 
@@ -67,7 +75,7 @@
     var sx = reduce.matches ? 0 : Math.sin(swayT * 0.45) * 3;
     var sy = reduce.matches ? 0 : Math.sin(swayT * 0.6) * 10;
     scene.style.transform =
-      'translateY(-30px) scale(' + scale.toFixed(3) + ') rotateX(' + (rx + sx).toFixed(2) +
+      'scale(' + scale.toFixed(3) + ') rotateX(' + (rx + sx).toFixed(2) +
       'deg) rotateY(' + (ry + sy).toFixed(2) + 'deg)';
   }
 
