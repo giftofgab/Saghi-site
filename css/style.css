@@ -104,6 +104,13 @@ figcaption{margin-top:20px;font-size:12px;line-height:14px}
 h3.kicker{margin:56px 0 6px}
 .page__body .meta{margin:0 0 18px;color:var(--grey)}
 .page__body p a{text-underline-offset:3px}
+/* live shows */
+.live{width:86%;max-width:1560px;margin:min(6.5vw,96px) auto 0;padding-bottom:140px}
+.live figure{margin:0 0 min(4.4vw,64px)}
+.live .video,.live video{width:100%;aspect-ratio:16/9;display:block;background:#111}
+.live figcaption{margin:min(3.2vw,46px) 0 0;text-align:center;font-size:clamp(14px,1.12vw,19px);line-height:1.5}
+.live__text{width:47%;margin:min(5vw,72px) auto 0;font-size:clamp(14px,1.12vw,19px);line-height:1.32}
+@media (max-width:860px){.live{width:calc(100% - 40px)}.live__text{width:100%}}
 .venue{margin:56px 0 0;font-style:normal;font-size:clamp(15px,1.12vw,19px);line-height:1.32}
 
 /* videos */
