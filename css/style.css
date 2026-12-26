@@ -263,9 +263,14 @@ figcaption{margin-top:20px;font-size:12px;line-height:14px}
 
 /* ---------- inner pages, desktop: slim header, a line that trails from the current menu item down to the title ---------- */
 @media (min-width:861px){
-  .site-header{display:block;position:relative;height:46px;min-height:0;padding:0;border:0;background:#fff;z-index:20}
+  .site-header{display:block;position:relative;height:46px;min-height:0;padding:0;border:0;background:transparent;z-index:20}
   .site-header .brand{position:absolute;left:clamp(20px,2.3vw,35px);top:0;line-height:44px;font-size:22px;letter-spacing:.04em}
-  .site-header .ball{position:absolute;left:50%;top:-6px;width:46px;height:46px;margin:0 0 0 -23px}
+  /* a very small version of the homepage disco ball, hanging from its chain */
+  .site-header .ball{position:absolute;left:50%;top:18px;width:34px;height:34px;margin:0 0 0 -17px}
+  .site-header .ball::before{
+    content:"";position:absolute;left:50%;bottom:calc(100% - 3px);width:10px;height:21px;transform:translateX(-50%);
+    background:url('../assets/img/chain-tile.png') center top/10px auto repeat-y;
+  }
   .site-header .nav{position:absolute;right:clamp(20px,3vw,45px);top:0}
   .site-header .nav>ul{gap:clamp(28px,3.55vw,54px)}
   /* menu items: the underline is a 1px bar at a fixed height so it lines up with the trailing line */
@@ -288,12 +293,15 @@ figcaption{margin-top:20px;font-size:12px;line-height:14px}
   .site-header .is-current>.sub::before{display:block;position:static;content:"Others:";width:auto;height:auto;border:0;font-size:17px;line-height:40px;color:#000}
   .site-header .sub a{padding-left:35px;font-size:17px;line-height:40px;color:var(--grey);text-underline-offset:6px}
   .site-header .sub a[aria-current="page"]{text-decoration-color:currentColor}
+  /* a category that is not the current page drops its list straight underneath */
+  .site-header .has-sub:not(.is-current) .sub{left:0;top:44px;margin-left:0;padding:4px 0 10px;background:#fff}
+  .site-header .has-sub:not(.is-current) .sub a{padding-left:0}
   .site-header .sub li{opacity:0;transform:translateX(-8px);transition:opacity .3s ease,transform .3s ease}
   .site-header .has-sub.open .sub li{opacity:1;transform:none;transition:opacity .45s ease calc(var(--i,0) * 60ms + 80ms),transform .45s ease calc(var(--i,0) * 60ms + 80ms)}
   .site-header .sub li:nth-child(1){--i:1}.site-header .sub li:nth-child(2){--i:2}.site-header .sub li:nth-child(3){--i:3}.site-header .sub li:nth-child(4){--i:4}
   .title{margin-top:160px}
 }
-.snake{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:25}
+.snake{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:15}
 .snake path{fill:none;stroke:#8a8a8a;stroke-width:1}
 @media (max-width:860px){
   .title{margin:28px 20px 0;text-align:left;font-size:44px}
