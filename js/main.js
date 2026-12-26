@@ -69,6 +69,61 @@
     subs.forEach(function (li) { if (li.classList.contains('open')) setOpen(li, true); });
   });
 
+
+  /* ---------- the line that trails from the current menu item down to the page title ---------- */
+  (function () {
+    var li = document.querySelector('.site-header .nav li.is-current');
+    var title = document.querySelector('main > .title');
+    if (!li || !title) return;
+    var mq = window.matchMedia('(min-width: 861px)');
+    var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var NS = 'http://www.w3.org/2000/svg', svg = null, path = null, first = true;
+
+    function clear() {
+      if (svg) { svg.remove(); svg = null; path = null; }
+      document.documentElement.classList.remove('snake-on');
+    }
+    function draw(animate) {
+      if (!mq.matches) { clear(); return; }
+      var el = li.firstElementChild, sub = li.querySelector('.sub');
+      li.classList.remove('flip');
+      if (sub && li.getBoundingClientRect().right + 22 + sub.offsetWidth > window.innerWidth - 16) li.classList.add('flip');
+      var flip = li.classList.contains('flip');
+      var r = el.getBoundingClientRect(), sx = window.pageXOffset, sy = window.pageYOffset;
+      var range = document.createRange(); range.selectNodeContents(title);
+      var t = range.getBoundingClientRect();
+      var left = r.left + sx, right = r.right + sx, y1 = r.top + sy + 34;
+      var xv = flip ? left : right, xs = flip ? right : left;
+      var yEnd = t.top + sy - 2, yMid = yEnd - 48, xEnd = t.left + sx + t.width * 0.57;
+      if (yMid < y1 + 20) return;
+      if (!svg) {
+        svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'snake'); svg.setAttribute('aria-hidden', 'true');
+        path = document.createElementNS(NS, 'path'); svg.appendChild(path);
+        document.body.appendChild(svg);
+      }
+      var w = document.documentElement.scrollWidth;
+      svg.setAttribute('width', w); svg.setAttribute('height', Math.ceil(yEnd + 4));
+      path.setAttribute('d', 'M' + xs + ' ' + y1 + ' H' + xv + ' V' + yMid + ' H' + xEnd + ' V' + yEnd);
+      document.documentElement.classList.add('snake-on');
+      var len = path.getTotalLength();
+      path.style.transition = 'none';
+      path.style.strokeDasharray = len;
+      if (animate && !rm.matches) {
+        path.style.strokeDashoffset = len;
+        path.getBoundingClientRect();                       // commit the hidden state
+        path.style.transition = 'stroke-dashoffset 2.4s cubic-bezier(.55,.05,.25,1) .35s';
+        path.style.strokeDashoffset = 0;
+      } else {
+        path.style.strokeDashoffset = 0;
+      }
+    }
+    function start() { draw(first); first = false; }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else window.addEventListener('load', start);
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { draw(false); }, 120); });
+  })();
+
   /* ---------- disco ball: turns slowly around its vertical axis ----------
      The photo is wrapped onto a sphere and rotated sideways, so the mirror tiles
      slide across and squash towards the edge like a real ball. */
