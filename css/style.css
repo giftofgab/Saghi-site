@@ -93,9 +93,16 @@ figcaption{margin-top:20px;font-size:12px;line-height:14px}
 .lead+p+.row{margin-top:min(13.8vw,210px)}
 .row--three{gap:4%}
 .row figure{margin:0;flex:var(--ar,1) var(--ar,1) 0;min-width:0}
-.row img,.wide img{width:100%;height:auto}
+.row img,.wide img,.row video{width:100%;height:auto;display:block}
+.row video{background:#111}
 .row.single figure{flex:0 0 56%}
 .wide{margin:0 0 48px}
+.section{margin:min(8vw,120px) 0 6px;font-size:clamp(20px,1.78vw,32px);line-height:1.22;font-weight:400}
+.page__body p.lead{margin:0 0 min(8vw,120px);font-size:clamp(20px,1.78vw,32px);line-height:1.22}
+.lead+.section{margin-top:0}
+h3.kicker{margin:56px 0 6px}
+.page__body .meta{margin:0 0 18px;color:var(--grey)}
+.page__body p a{text-underline-offset:3px}
 .venue{margin:56px 0 0;font-style:normal;font-size:clamp(15px,1.12vw,19px);line-height:1.32}
 
 /* videos */
