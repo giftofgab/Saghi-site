@@ -91,6 +91,7 @@ blockquote.lead{padding:0}
 figcaption{margin-top:20px;font-size:12px;line-height:14px}
 .row{display:flex;gap:9%;align-items:flex-start;margin:40px 0 72px}
 .lead+p+.row{margin-top:min(13.8vw,210px)}
+.lead+p+.row--three{margin-top:min(6vw,90px)}
 .row--three{gap:4%}
 .row figure{margin:0;flex:var(--ar,1) var(--ar,1) 0;min-width:0}
 .row img,.wide img,.row video{width:100%;height:auto;display:block}
