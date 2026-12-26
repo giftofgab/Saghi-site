@@ -108,7 +108,7 @@ h3.kicker{margin:56px 0 6px}
 /* curatorial project pages: one centred column */
 .title--cur{max-width:min(62vw,980px);margin-left:auto;margin-right:auto}
 .cur{margin:min(6vw,90px) auto 0;padding-bottom:140px;text-align:center}
-.cur__credit{margin:0 auto min(6.5vw,96px);max-width:min(62vw,900px);font-size:clamp(14px,1.12vw,19px);line-height:1.4}
+.cur__credit{margin:0 auto min(3.6vw,52px);max-width:min(62vw,900px);font-size:clamp(14px,1.12vw,19px);line-height:1.4}
 .cur__credit small{display:block;margin-top:14px;font-size:inherit;line-height:inherit;color:var(--grey)}
 .cur__text{width:min(48%,780px);margin:0 auto min(6vw,90px);text-align:justify;font-size:clamp(15px,1.12vw,19px);line-height:1.32}
 .cur__text p{margin:0 0 22px}
@@ -123,7 +123,7 @@ h3.kicker{margin:56px 0 6px}
 .cur__venue{margin:min(5vw,72px) 0 0;font-style:normal;font-size:clamp(15px,1.12vw,19px);line-height:1.4}
 @media (max-width:860px){
   .title--cur{max-width:none}
-  .cur__credit{max-width:none;margin:0 20px 48px;font-size:15px}
+  .cur__credit{max-width:none;margin:0 20px 32px;font-size:15px}
   .cur__text{width:auto;margin:0 20px 56px;text-align:left}
   .cur__fig,.cur__fig--mid{width:calc(100% - 40px)}
   .cur__fig--narrow{width:70%}
