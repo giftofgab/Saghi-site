@@ -99,7 +99,8 @@ figcaption{margin-top:20px;font-size:12px;line-height:14px}
 .wide{margin:0 0 48px}
 .section{margin:min(8vw,120px) 0 6px;font-size:clamp(20px,1.78vw,32px);line-height:1.22;font-weight:400}
 .page__body p.lead{margin:0 0 min(8vw,120px);font-size:clamp(20px,1.78vw,32px);line-height:1.22}
-.lead+.section{margin-top:0}
+.lead+.section,.page__body>.section:first-child{margin-top:0}
+.section+.section{margin-top:min(5vw,72px)}
 h3.kicker{margin:56px 0 6px}
 .page__body .meta{margin:0 0 18px;color:var(--grey)}
 .page__body p a{text-underline-offset:3px}
